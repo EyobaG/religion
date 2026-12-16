@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Following the Smoke</title>
+<meta name="claude:search" content="A scroll-story website about a student's climate calling, framed by the Meskel bonfire and the smoke that rises from it. Readers scroll through four core values, three kinds of climate coping (action, emotion and meaning), a mission statement and local volunteer organizations, ending with a creator's statement and bibliography. It looks like an illustrated night poster in church-forest green with yellow Meskel daisies, with small code cards in each section.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+Ethiopic:wght@400;600&display=swap">
+<style>
+/*
+VOICE: tender and personal, a student telling his own story; calm, warm, unhurried.
+IDEA: a Meskel night. The Demera burns, and the page follows its smoke upward through a life.
+PICTURE: an illustrated Demera bonfire with cross and adey abeba daisies, church-forest trees, and smoke drifting up.
+COLOUR and TYPE: church-forest green ground, smoke-paper bands, adey abeba yellow accent; Fraunces + Inter, JetBrains Mono code cards.
+LAYOUT: full-width bands; hero picture first, chapter rows with text plus one figure or code card, closing statement and sources.
+*/
+:root{color-scheme:light dark;
+--forest:light-dark(#1d3a2c,#11251b);--forest2:light-dark(#2a4d3b,#173226);
+--paper:light-dark(#f2eee6,#151d18);--paper2:light-dark(#e7e1d4,#1b261f);
+--ink:light-dark(#1b211d,#e9e6dd);--soft:light-dark(#4a524c,#b3b9b0);
+--gold:#f2b705;--goldInk:light-dark(#7a5a00,#f2c94c);--ember:light-dark(#b0461d,#ef8b5a);
+--onf:#f2eee6;--onfs:#c4d0c6;--line:light-dark(#d3cbbb,#2b382f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(46px,8vw,92px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+.eth{font-family:"Noto Serif Ethiopic",serif}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.dark{background:var(--forest);color:var(--onf)}
+.dark p{color:var(--onfs)}
+.alt{background:var(--paper2)}
+.kicker{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:21px;color:var(--goldInk);margin-bottom:10px}
+.dark .kicker{color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--forest) 94%,transparent);backdrop-filter:blur(6px)}
+nav .scroll{display:flex;gap:6px;max-width:1180px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--onf);text-decoration:none;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--forest2);outline:2px solid var(--gold);outline-offset:-2px}
+/* hero */
+.hero{background:var(--forest);color:var(--onf);padding:clamp(40px,6vw,80px) max(5vw,16px) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:end}
+.hero p{color:var(--onfs);font-size:19px}
+.hero .lede{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:clamp(22px,2.4vw,28px);color:var(--onf);line-height:1.35}
+.hero .by{margin-top:28px;padding-bottom:clamp(40px,6vw,80px);font-size:15px;letter-spacing:.02em}
+.art{position:relative;aspect-ratio:1/1;max-height:640px;width:100%}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.smoke path{animation:drift 9s ease-in-out infinite alternate}
+.smoke path:nth-child(2){animation-duration:11s;animation-delay:-3s}
+.smoke path:nth-child(3){animation-duration:13s;animation-delay:-6s}
+@keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
+.flame{transform-origin:300px 500px;animation:flick 1.6s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(.94)}to{transform:scaleY(1.05)}}
+@media (prefers-reduced-motion:reduce){.smoke path,.flame{animation:none}html{scroll-behavior:auto}}
+/* chapters */
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ch.flip>:first-child{order:2}
+.big{font-family:Fraunces,Georgia,serif;font-size:clamp(64px,9vw,112px);line-height:1;color:var(--ember);font-weight:600}
+blockquote{margin:1.4em 0;padding:0 0 0 22px;border-left:3px solid var(--gold);font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;line-height:1.45;max-width:60ch}
+blockquote cite{display:block;margin-top:8px;font:normal 14px/1.5 Inter,Arial,sans-serif;color:var(--soft)}
+.dark blockquote cite{color:var(--onfs)}
+.code{background:#18201b;color:#e6e2d6;border-radius:10px;padding:22px 24px;font:15px/1.65 "JetBrains Mono","Courier New",monospace;overflow-x:auto;box-shadow:0 18px 40px -24px rgba(0,0,0,.6);margin:0}
+.code .c{color:#93a596}.code .k{color:#f2c94c}.code .s{color:#ef9a6b}
+.codehead{display:flex;justify-content:space-between;align-items:center;font:13px "JetBrains Mono",monospace;color:var(--soft);margin:0 0 8px}
+.dark .codehead{color:var(--onfs)}
+.copy{font:13px Inter,sans-serif;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:32px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--gold)}
+/* values */
+.values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+.val{background:var(--paper);border-radius:12px;padding:22px 24px}
+.val h3{margin-bottom:4px}
+.val .holds{font-size:14px;color:var(--goldInk);font-weight:600;margin-bottom:8px}
+.val p{font-size:16px;margin:0;color:var(--soft)}
+figure{margin:0}
+.sheet{border-radius:12px;overflow:hidden;background:#2b2a26}
+.sheet img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+/* coping intro */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.trio a{display:block;text-decoration:none;background:var(--forest2);border-radius:12px;padding:20px 22px;color:var(--onf)}
+.trio a:focus-visible,.trio a:hover{outline:2px solid var(--gold)}
+.trio b{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;margin-bottom:4px}
+.trio span{font-size:15px;color:var(--onfs)}
+/* mission */
+.mission{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,3vw,36px);line-height:1.35;max-width:30em;color:var(--onf)}
+.mission b{color:var(--gold);font-weight:600}
+.sheetrows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.sheetrows div{background:var(--paper);border-radius:12px;padding:20px 22px}
+.sheetrows h3{font-size:19px;font-family:Inter,sans-serif}
+.sheetrows ul{margin:0;padding-left:20px;color:var(--soft)}
+.orgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.org{background:var(--paper2);border-radius:12px;padding:24px}
+.org .who{font-size:14px;color:var(--goldInk);font-weight:600}
+.org .step{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+/* statement & sources */
+.statement p{font-size:18px;max-width:68ch}
+.sources h3{margin-top:28px;font-size:20px}
+.sources ul{padding-left:20px;margin:0;max-width:80ch}
+.sources li{margin-bottom:10px;font-size:15.5px}
+.close{text-align:center}.close p{margin-left:auto;margin-right:auto}
+.close .end{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:clamp(30px,4.6vw,56px);color:var(--onf);margin:0 auto}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:900px){.hero .wrap,.ch{grid-template-columns:minmax(0,1fr)}.ch.flip>:first-child{order:0}.art{max-height:460px}.hero .by{padding-bottom:8px}}
+@media(max-width:600px){.values,.trio,.sheetrows,.orgs{grid-template-columns:minmax(0,1fr)}body{font-size:16px}blockquote{font-size:19px}.code{font-size:13px;padding:18px}}
+.values.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.values.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.values.four{grid-template-columns:minmax(0,1fr)}}
+.ch.mid{align-items:center}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker">A climate calling · final integration project</p>
+      <h1>Following the Smoke</h1>
+      <p class="lede">Queen Eleni lit a fire and followed its smoke without knowing where it led. This is the story of where mine is leading.</p>
+      <p>From Adama, Ethiopia, to Pacific Lutheran University: the values I carry, the ways I have learned to cope with climate anxiety, and where I am going to show up next.</p>
+      <p class="by">By Job Menjigso</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="82%" r="55%"><stop offset="0" stop-color="#f2b705" stop-opacity=".55"/><stop offset=".45" stop-color="#e0702a" stop-opacity=".18"/><stop offset="1" stop-color="#1d3a2c" stop-opacity="0"/></radialGradient>
+          <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f2b705"/><stop offset=".55" stop-color="#ef7d2c"/><stop offset="1" stop-color="#c2401b" stop-opacity=".2"/></linearGradient>
+          <g id="tree"><ellipse cx="0" cy="-44" rx="34" ry="40" fill="#14291f"/><ellipse cx="-12" cy="-58" rx="18" ry="16" fill="#203f30"/><rect x="-3" y="-12" width="6" height="14" fill="#0f2018"/></g>
+          <g id="daisy"><circle r="6" fill="#f2b705"/><circle r="2.4" fill="#7a5a00"/></g>
+        </defs>
+        <rect width="600" height="600" fill="url(#glow)"/>
+        <g class="smoke" fill="none" stroke="#dfe6df" stroke-linecap="round">
+          <path d="M300 300 C 260 240, 340 200, 300 140 S 250 60, 300 0" stroke-width="22" stroke-opacity=".10"/>
+          <path d="M310 300 C 360 250, 280 190, 330 130 S 380 50, 340 0" stroke-width="14" stroke-opacity=".14"/>
+          <path d="M292 300 C 250 260, 300 210, 262 160 S 230 80, 270 10" stroke-width="8" stroke-opacity=".2"/>
+        </g>
+        <path d="M0 520 C 120 470, 220 500, 300 488 S 480 460, 600 500 L600 600 L0 600Z" fill="#163022"/>
+        <use href="#tree" x="70" y="512"/><use href="#tree" x="120" y="500" transform="scale(1)"/><use href="#tree" x="500" y="500"/><use href="#tree" x="548" y="512"/>
+        <g class="flame"><path d="M300 400 C 250 440, 240 480, 270 520 L330 520 C 360 480, 350 440, 300 400Z" fill="url(#fl)"/><path d="M300 440 C 280 465, 280 490, 292 520 L308 520 C 320 490, 320 465, 300 440Z" fill="#f2b705" opacity=".85"/></g>
+        <g stroke="#3a2a1a" stroke-width="7" stroke-linecap="round">
+          <line x1="300" y1="250" x2="252" y2="520"/><line x1="300" y1="250" x2="348" y2="520"/><line x1="300" y1="250" x2="276" y2="520"/><line x1="300" y1="250" x2="324" y2="520"/><line x1="300" y1="250" x2="300" y2="520"/>
+        </g>
+        <g stroke="#6b4a2a" stroke-width="2" opacity=".7"><line x1="262" y1="460" x2="338" y2="460"/><line x1="272" y1="400" x2="328" y2="400"/><line x1="282" y1="340" x2="318" y2="340"/></g>
+        <g><use href="#daisy" x="292" y="262"/><use href="#daisy" x="309" y="270"/><use href="#daisy" x="296" y="282"/><use href="#daisy" x="286" y="300"/><use href="#daisy" x="314" y="296"/><use href="#daisy" x="302" y="318"/></g>
+        <g fill="#f2b705"><rect x="297" y="196" width="6" height="58" rx="2"/><rect x="282" y="210" width="36" height="6" rx="2"/></g>
+        <path d="M0 560 C 160 540, 440 548, 600 560 L600 600 L0 600Z" fill="#0f2018"/>
+        <g fill="#0b1812"><circle cx="190" cy="530" r="9"/><rect x="182" y="538" width="16" height="30" rx="7"/><circle cx="410" cy="532" r="9"/><rect x="402" y="540" width="16" height="30" rx="7"/><circle cx="440" cy="538" r="7"/><rect x="434" y="544" width="12" height="24" rx="6"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#fire">The fire</a><a href="#values">Values</a><a href="#coping">Coping</a><a href="#action">Action</a><a href="#emotion">Emotion</a><a href="#meaning">Meaning</a><a href="#calling">Calling</a><a href="#next">Next steps</a><a href="#statement">Creator’s statement</a><a href="#sources">Sources</a>
+</div></nav>
+
+<section class="band" id="fire">
+  <div class="wrap ch">
+    <div>
+      <p class="kicker">The fire</p>
+      <h2>Meskel in Adama</h2>
+      <p>Every September, on the eve of <span class="eth">መስቀል</span> Meskel, my neighborhood builds the <span class="eth">ደመራ</span> Demera: a tall bundle of poles topped with a cross and yellow adey abeba flowers. Priests bless it, and then it is set alight. Friends and neighbors who moved away come home. We gather around the fire, remember old times, and collect money for anyone who is struggling.</p>
+      <p>The story behind it is simple. Queen Eleni prayed for a sign, lit a fire, and followed the smoke to where the True Cross was buried. She did not know where it would lead. She followed anyway.</p>
+      <p>This semester asked me a question I had never really asked: what is my part in a world that is warming? I do not have the whole answer. But like Eleni, I have a fire to start from, and a direction to follow.</p>
+    </div>
+    <div>
+      <blockquote>As you wrote in your book, “Traditions are highly localized, internally diverse, and they change over time.”<cite><i>Climate Anxiety and Spiritual Resilience</i>, p. 7.</cite></blockquote>
+      <p>My own faith has changed too. After grade 10 I started asking questions. I did not throw away what I grew up with. I went back through it, kept what still made sense, and put the rest into my own words. What stayed are the lessons my family and church taught me first: kindness, fairness, respect, and doing the right thing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="values">
+  <div class="wrap">
+    <div>
+      <p class="kicker">The values I carry</p>
+      <h2>Four values, and everything they hold</h2>
+      <div class="values four">
+        <div class="val"><h3>Love</h3><div class="holds">holds friends and family</div><p>My mom chose the day I left Ethiopia and turned it into a day of feeding people. That is what love looks like where I come from.</p></div>
+        <div class="val"><h3>Problem-solving</h3><div class="holds">holds initiative, wisdom, creativity, personal growth</div><p>I study computer science and economics because I love solving problems and connecting them to what I know.</p></div>
+        <div class="val"><h3>Fairness</h3><div class="holds">holds generosity</div><p>The people who did the least to cause climate change are often hurt first. Fairness means standing with them.</p></div>
+        <div class="val"><h3>Gratitude</h3><div class="holds">holds optimism and hope</div><p>“We are living the days we used to pray for.” Gratitude keeps me grounded when things are hard.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="coping">
+  <div class="wrap">
+    <p class="kicker">How I cope</p>
+    <h2>Three ways to carry climate anxiety</h2>
+    <p>When I saw the smoke from the fires near Spokane, I felt anxious and helpless, like the problem was too big for anyone to fix. Our class gave me a way to name what helps. Climate psychologists describe three broad kinds of coping, and I found an example of each in my own research and reflections.</p>
+    <blockquote>As you wrote in your book, “While unbounded grief and anxiety are debilitating, when bounded and transformed they can inspire resistance, adaptation, and care for others.”<cite><i>Climate Anxiety and Spiritual Resilience</i>, p. 24.</cite></blockquote>
+    <div class="trio">
+      <a href="#action"><b>Action-focused</b><span>Doing something about the problem itself, like activism or changing how we live. My examples: beavers and fasting.</span></a>
+      <a href="#emotion"><b>Emotion-focused</b><span>Working through the feelings climate change brings, like fear and grief, instead of pushing them away. My examples: mindfulness and the sea.</span></a>
+      <a href="#meaning"><b>Meaning-focused</b><span>Finding purpose by grounding ourselves in our values and the bigger story we are part of. My example: hope as a story still being written.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="action">
+  <div class="wrap ch mid">
+    <div>
+      <p class="kicker">Action-focused coping</p>
+      <h2>Water doesn’t burn</h2>
+      <p>For my first research project I studied how beavers fight wildfire. Their dams of branches and mud slow streams and spread water across the valley, making a soggy green corridor. As the hydrologist Emily Fairfax put it to National Geographic, “water doesn’t burn.” A wildfire can burn up to a beaver wetland and stall.</p>
+      <p>Fairfax and Whittle used satellite images of five large western wildfires and found that streamside plants lost far less green where beavers had built dams. Beaver ponds also keep streams flowing in droughts, lower floods, and trap pollution, and beavers build and repair their dams for free.</p>
+      <p>This changed how I picture climate solutions. I used to imagine big machines and huge government programs. Now I know that protecting and returning an animal many people call a pest is a real action, and one I can support.</p>
+      <p>My second example is older than me. Growing up in the Ethiopian Orthodox Church, I fasted 55 days every year before Fasika, our Easter, with no meat, eggs or dairy. The UN Food and Agriculture Organization estimates that livestock produce about 14.5 percent of human-caused greenhouse gas emissions. Fasting was a small, concrete choice at every meal, and it showed me that a whole community can eat mostly plants and take only what it needs.</p>
+    </div>
+    <div>
+      <div class="big">3.05×</div>
+      <p>The drop in streamside greenness during wildfires was 3.05 times as large in areas <b>without</b> beaver dams as in areas with them.</p>
+      <p style="font-size:14px;color:var(--soft)">Fairfax and Whittle, <i>Ecological Applications</i> (2020).</p>
+      <p class="codehead"><span>action.js</span></p>
+<pre class="code"><span class="k">function</span> act(fear) {
+  <span class="k">const</span> step = findSomethingReal(); <span class="c">// a beaver, a meal</span>
+  <span class="k">return</span> step.doIt() <span class="c">// helplessness breaks</span>
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="emotion">
+  <div class="wrap ch flip">
+    <div>
+      <p class="kicker">Emotion-focused coping</p>
+      <h2>Where the waves meet the rocks</h2>
+      <p>My second research project asked whether Buddhist mindfulness can help people respond to climate change in ways that are just and sustainable. Bhikkhu Bodhi shows that mindfulness was never just relaxation: in the oldest texts it was part of an ethical path. Robert Sharf shows that modern mindfulness became much more inward and individual.</p>
+      <p>Cairns and Pihkala interviewed Buddhist climate activists. Compassion, impermanence and equanimity helped them hold grief and anger without shutting down. But some activists who burned out pulled away from the world and only meditated. So my conclusion was honest: mindfulness helps when it stays tied to compassion, community and action.</p>
+      <p>My own practice began in high school with guided meditation. It found a new form in Trabzon, Turkey, where I lived by the Black Sea. On weekend evenings I walked down to the shore and sat on the big rocks along the water, smelling the salt and listening to the waves. By the time I walked home, my mind was clear.</p>
+      <p>I also grieve. For one reflection I built <i>Lekso for Haramaya</i>, a website that mourns Lake Haramaya in eastern Ethiopia, which dried up in the 2000s. At home nobody grieves alone, so I wanted to hold a lekso, a mourning, for a lake.</p>
+    </div>
+    <div>
+      <blockquote>As you quote Thich Nhat Hanh in your book, “Our suffering is impermanent, and that is why we can transform it. And because happiness is impermanent, that is why we have to nourish it.”<cite><i>Climate Anxiety and Spiritual Resilience</i>, p. 127.</cite></blockquote>
+      <p>Rest is part of this too. Cole Arthur Riley writes that “in community, we can push back on the expectation that we exhaust ourselves.” In Ethiopia the coffee ceremony is shared rest: an hour of roasting, brewing and talking, where nothing is produced, and that is the point.</p>
+      <p class="codehead"><span>feel.js</span></p>
+<pre class="code"><span class="k">function</span> feel(grief) {
+  sitBy(<span class="s">"water"</span>);
+  breathe(); notice(); <span class="c">// it is impermanent</span>
+  <span class="k">return</span> act(grief); <span class="c">// feeling feeds action</span>
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="meaning">
+  <div class="wrap ch">
+    <div>
+      <p class="kicker">Meaning-focused coping</p>
+      <h2>A story still being written</h2>
+      <p>Part of me wants to skip to the last page and know everything will be okay. In chapter 12 of your book, you admit you love spoilers for the same reason. But hope only matters because the story is still open. So I wrote my own definition:</p>
+      <blockquote>Hope is choosing to keep writing the story when we don’t know how it ends.<cite>Personal Reflection: “Envisioning Hope.”</cite></blockquote>
+      <p>As a computer science student, I think of it as code. A program gets written one line at a time, tested, and fixed when something breaks. No single line does everything, but every line matters.</p>
+      <p>I find the same meaning in Ethiopia’s church forests: rings of old native trees around Orthodox churches that survive across dry farmland because people believe they are sacred. Nobody owns them. Cole Arthur Riley says it well about her own land: it is “not mine to have, but mine to nurture.”</p>
+      <blockquote>As you wrote in your book, hope “is a seed that we plant when we take a clear-eyed view of the situation, that germinates when we speak aloud the future we want, and emerges from the soil when we take our first steps in the right direction.”<cite><i>Climate Anxiety and Spiritual Resilience</i>, pp. 217–218.</cite></blockquote>
+    </div>
+    <div>
+      <p class="codehead"><span>hope.js</span><button class="copy" type="button" data-copy="hope">Copy</button></p>
+<pre class="code" id="hope"><span class="c">// hope.js — a story still being written</span>
+<span class="k">let</span> story = [<span class="s">"grief"</span>, <span class="s">"fear"</span>, <span class="s">"a legacy"</span>];
+<span class="k">let</span> ending = <span class="k">undefined</span>; <span class="c">// no spoilers</span>
+
+<span class="k">function</span> hope(person) {
+  see(story);                 <span class="c">// look clearly at what is</span>
+  speak(<span class="s">"the world we want"</span>); <span class="c">// say it out loud</span>
+  step();                     <span class="c">// take the first step</span>
+}
+
+<span class="k">while</span> (ending === <span class="k">undefined</span>) {
+  <span class="k">for</span> (<span class="k">const</span> person <span class="k">of</span> allOurRelations) {
+    hope(person);             <span class="c">// each of us adds a line</span>
+  }
+  story.push(<span class="s">"a new chapter"</span>);
+}
+<span class="c">// the ending is never returned.</span>
+<span class="c">// it is written, together, one line at a time.</span></pre>
+      <p style="margin-top:18px">Gratitude belongs here too. I have missed my nephew growing up and my brother’s wedding. Still, gratitude keeps me present. Every hard day is part of making this person named Job.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="calling">
+  <div class="wrap">
+    <p class="kicker">My climate calling</p>
+    <h2>If I am called, who is calling?</h2>
+    <p>As you wrote in your book, “If we are called, someone is doing the calling” (p. 205). My call comes from my family, from farmers in Ethiopia who depend on the rain, and from the Nisqually and Squaxin Island peoples who have cared for the waters here longest.</p>
+    <p>My calling has two parts: building technology that helps communities care for land and water, and telling stories that help people grieve and hope.</p>
+    <p class="kicker" style="margin-top:36px">My climate mission statement</p>
+    <p class="mission">Grounded in <b>love</b> for my family and community, I will use <b>problem-solving</b> and technology to help communities care for the land and water that sustain them. I will listen first to those who have cared for it longest, work for <b>fairness</b> for those hurt first, and carry <b>gratitude</b> and hope as I keep writing the story, one line at a time.</p>
+  </div>
+</section>
+
+<section class="band alt" aria-label="Mission statement worksheet">
+  <div class="wrap">
+    <h2>How I got there</h2>
+    <div class="sheetrows">
+      <div><h3>I care about climate change because I care about</h3><ul><li>My family, and the farmers in Ethiopia who depend on the rain</li><li>People who did the least to cause it but are hurt first</li><li>The land and water as relatives: salmon, Lake Haramaya, church forests</li><li>The next generation, from my nephew to the kids at Kennedy Creek</li></ul></div>
+      <div><h3>I find joy, flow and purpose when I am</h3><ul><li>Solving problems with code</li><li>Teaching and explaining things that matter</li><li>Cooking Ethiopian food and sharing it with friends</li><li>Sitting by water and reflecting</li></ul></div>
+      <div><h3>If I knew I could not fail, I would</h3><ul><li>Build tools that track streams, salmon runs and groundwater, so the communities who care for them have the data to protect them</li><li>Start with places I love, like the Lake Haramaya watershed</li></ul></div>
+      <div><h3>What could get in my way</h3><ul><li>Getting busy and letting reflection slip</li><li>Rushing to bring technology before I listen</li><li>Feeling the problem is too big</li><li>My answer: listen first, rest, practice gratitude, act with others</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="next">
+  <div class="wrap">
+    <p class="kicker">Opportunities for action</p>
+    <h2>Where I will show up</h2>
+    <p>Two local organizations near PLU do work that fits my values and my vocation.</p>
+    <div class="orgs">
+      <div class="org"><div class="who">South Puget Sound Salmon Enhancement Group</div><h3>Kennedy Creek Salmon Trail docent</h3><p>Every fall thousands of chum salmon return to Kennedy Creek, west of Olympia, and volunteer docents guide school field trips along the creek. The run is co-managed with the Squaxin Island Tribe, whose people have fished these waters for thousands of years. I love teaching, and later I would like to help with the salmon count and stream data the tribe and the group rely on.</p><p class="step"><b>My step:</b> email about docent training and visit when the salmon return. <a href="https://spsseg.org/kennedy-creek-salmon-trail/docents/">Docent information</a></p></div>
+      <div class="org"><div class="who">Nisqually River Foundation</div><h3>Stream Stewards volunteer</h3><p>PLU sits on the traditional lands of Coast Salish peoples, including the Nisqually and Puyallup. Chapter 9 made me ask, for the first time, whose land I am on. Volunteering in the Nisqually watershed is a way to keep learning that answer, and to listen to those who have cared for this land the longest.</p><p class="step"><b>My step:</b> sign up for a spring or summer volunteer event. <a href="https://nisquallyriver.org/stream-stewards/volunteer-opportunities/">Volunteer opportunities</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt statement" id="statement">
+  <div class="wrap">
+    <p class="kicker">Creator’s statement</p>
+    <h2>Why a website, and why smoke</h2>
+    <p>This project is a scroll-story website that brings together what I learned this semester: my four core values, three kinds of climate coping, my climate calling and mission statement, and two local organizations where I can act. I chose a website because I am a computer science student and because building my <i>Lekso for Haramaya</i> site earlier this semester showed me that code can hold grief and hope, not just data. Making something with my hands, in my own language of HTML and JavaScript, felt more honest than writing about my calling from a distance.</p>
+    <p>The frame comes from Meskel. Queen Eleni lit a fire and followed the smoke without knowing where it led, and that is how I feel about my climate calling. The opening illustration is a Demera with its cross and adey abeba flowers, church-forest trees on either side, and smoke rising. Each section follows that smoke a little further: from the fire I grew up around, to the values I carry, to the ways I cope, to the places I will show up.</p>
+    <p>Here is how my project goes. It starts with coping, with one example of each kind drawn from the research and reflection papers I wrote this semester. Action-focused coping is my research on beavers and wildfire, supported by the Ethiopian Orthodox fasting I grew up with as an example of lifestyle change. Emotion-focused coping is my research on Buddhist mindfulness, supported by my walks by the Black Sea, shared rest, and my mourning site for Lake Haramaya. Meaning-focused coping is my definition of hope as a story still being written, supported by church forests and gratitude. I also tried to be honest about tension: my mindfulness research showed that emotional coping can pull people away from action, so the site argues that feeling should feed action, not replace it.</p>
+    <p>For my climate calling, the site shows my four values (love, problem-solving, fairness and gratitude), explains what each one holds, and connects them to the idea from your book that vocation is relational. My mission statement uses all four values. The opportunities for action are the Kennedy Creek Salmon Trail, run by the South Puget Sound Salmon Enhancement Group, and the Nisqually River Foundation, each with a concrete next step.</p>
+    <p>The small code cards are my signature. My Hope reflection was written as a JavaScript program, and I carried that idea through most sections, because the way I think as a programmer, one line at a time, tested and fixed, is part of how I hope.</p>
+  </div>
+</section>
+
+<section class="band sources" id="sources">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ul>
+      <li>Bodhi, Bhikkhu. “What Does Mindfulness Really Mean? A Canonical Perspective.” <i>Contemporary Buddhism</i> 12, no. 1 (2011): 19–39.</li>
+      <li>Brazier, Richard E., Alan Puttock, Hugh A. Graham, Roger E. Auster, Kye H. Davies, and Chryssa M. L. Brown. “Beaver: Nature’s Ecosystem Engineers.” <i>WIREs Water</i> 8, no. 1 (2021): e1494. https://doi.org/10.1002/wat2.1494.</li>
+      <li>Cairns, Johannes, and Panu Pihkala. “How Western Buddhist Climate Activists Negotiate Climate Emotions.” <i>Frontiers in Psychology</i> 15 (2024): 1487258.</li>
+      <li>Crawford O’Brien, Suzanne. <i>Climate Anxiety and Spiritual Resilience</i>. London: Bloomsbury, 2026.</li>
+      <li>Ethiopia Observer, “The Resurrection of Lake Haramaya: Hope and Challenges” (2019) and “Lake Haramaya Is Back. But for How Long?” (2020).</li>
+      <li>Fairfax, Emily, and Andrew Whittle. “Smokey the Beaver: Beaver-Dammed Riparian Corridors Stay Green during Wildfire throughout the Western United States.” <i>Ecological Applications</i> 30, no. 8 (2020): e02225. https://doi.org/10.1002/eap.2225.</li>
+      <li>Goldfarb, Ben. “How Beavers Became North America’s Best Firefighter.” <i>National Geographic</i>, September 22, 2020.</li>
+      <li>Sharf, Robert H. “Buddhist Modernism and the Rhetoric of Meditative Experience.” <i>Numen</i> 42, no. 3 (1995): 228–283.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band dark close">
+  <div class="wrap">
+    <p>Queen Eleni did not know where the cross was buried. She lit a fire and followed the smoke.</p>
+    <p class="end">I am still following the smoke.</p>
+  </div>
+</section>
+
+<footer>Made by Job Menjigso, 2026. <a href="#top">Back to top</a></footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const el = document.getElementById(b.dataset.copy);
+      try { await navigator.clipboard.writeText(el.innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>
